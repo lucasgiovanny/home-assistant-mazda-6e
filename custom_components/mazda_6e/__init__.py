@@ -12,6 +12,7 @@ from .api import Mazda6EApi
 from .const import CONF_CONTROL_PIN, DOMAIN, REGION_EUROPE, REGION_ASIA
 from .coordinator import Mazda6eCoordinator
 from .services import async_setup_services
+from .tire_notifications import async_setup_tire_notifications
 
 PLATFORMS = [
     Platform.BINARY_SENSOR,
@@ -74,6 +75,7 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> b
 
     await hass.config_entries.async_forward_entry_setups(config_entry, PLATFORMS)
     config_entry.async_on_unload(config_entry.add_update_listener(_async_options_updated))
+    async_setup_tire_notifications(hass, config_entry, coordinator)
 
     return True
 
