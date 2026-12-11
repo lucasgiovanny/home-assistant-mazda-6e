@@ -216,13 +216,19 @@ class Mazda6eCoordinator(DataUpdateCoordinator):
                         err,
                     )
 
-            status_code = (status_response or {}).get("vehicleStatus", {}).get("status")
-            if self._last_vehicle_status.get(veh.vehicle_id) != status_code:
-                _LOGGER.info("Vehicle %s status code changed to %s", veh.vehicle_id, status_code)
-                self._last_vehicle_status[veh.vehicle_id] = status_code
+            previous = ((self.data or {}).get(veh.vehicle_id) or {}).get("status")
+            if not (status_response or {}).get("vehicleStatus") and previous:
+                # The cloud sometimes answers one poll with no vehicle status; keep the last one instead of blanking every entity.
+                _LOGGER.debug("Empty status for %s; keeping the previous one", veh.vehicle_id)
+                status_response = previous
+            else:
+                status_code = (status_response or {}).get("vehicleStatus", {}).get("status")
+                if self._last_vehicle_status.get(veh.vehicle_id) != status_code:
+                    _LOGGER.info("Vehicle %s status code changed to %s", veh.vehicle_id, status_code)
+                    self._last_vehicle_status[veh.vehicle_id] = status_code
 
-            self._track_trip(veh.vehicle_id, status_response)
-            self._track_charge(veh.vehicle_id, status_response)
+                self._track_trip(veh.vehicle_id, status_response)
+                self._track_charge(veh.vehicle_id, status_response)
 
             vehicle_status[veh.vehicle_id] = {
                 "vehicle": veh,
