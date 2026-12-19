@@ -80,6 +80,7 @@ def tire_warning_label(code, language="en"):
         "en": ("Low pressure", "Unknown"),
         "da": ("Lavt tryk", "Ukendt"),
         "de": ("Niedriger Druck", "Unbekannt"),
+        "pt": ("Pressão baixa", "Desconhecido"),
     }
     low, unknown = labels.get(language.split("-")[0], labels["en"])
     if isinstance(code, bool):

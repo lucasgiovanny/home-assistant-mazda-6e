@@ -28,6 +28,7 @@ def load_init_module(monkeypatch):
         "homeassistant.exceptions", "homeassistant.helpers", "homeassistant.helpers.aiohttp_client",
         "homeassistant.helpers.config_validation", "homeassistant.helpers.typing",
         "init_test.api", "init_test.const", "init_test.coordinator", "init_test.services",
+        "init_test.tire_notifications",
     )}
     modules["homeassistant.config_entries"].ConfigEntry = object
     modules["homeassistant.const"].Platform = SimpleNamespace(**{
@@ -51,6 +52,7 @@ def load_init_module(monkeypatch):
     modules["init_test.const"].REGION_ASIA = "asia"
     modules["init_test.coordinator"].Mazda6eCoordinator = Mazda6eCoordinator
     modules["init_test.services"].async_setup_services = lambda hass: None
+    modules["init_test.tire_notifications"].async_setup_tire_notifications = lambda hass, entry, coordinator: None
     for name, value in modules.items():
         monkeypatch.setitem(sys.modules, name, value)
     spec = importlib.util.spec_from_file_location(

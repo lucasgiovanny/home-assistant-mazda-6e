@@ -27,6 +27,12 @@ _TEXT = {
         "pressure": "Zuletzt gemeldeter Druck: {pressure} bar.",
         "code": "Das Fahrzeug meldet die Reifenwarnung {code}.",
     },
+    "pt": {
+        "wheels": ("dianteiro esquerdo", "dianteiro direito", "traseiro esquerdo", "traseiro direito"),
+        "low": "Pressão baixa no pneu", "warning": "Alerta de pneu",
+        "pressure": "Última pressão informada pelo carro: {pressure} bar.",
+        "code": "O carro informa o código de alerta de pneu {code}.",
+    },
 }
 _WHEELS = ("leftFront", "rightFront", "leftBack", "rightBack")
 
@@ -69,7 +75,7 @@ class TireNotifications:
             message = text["code"].format(code=code) if code == 1 else ""
             if pressure is not None:
                 formatted = f"{pressure / 100:.2f}"
-                if language in ("da", "de"):
+                if language in ("da", "de", "pt"):
                     formatted = formatted.replace(".", ",")
                 message += ("\n\n" if message else "") + text["pressure"].format(pressure=formatted)
             persistent_notification.async_create(
